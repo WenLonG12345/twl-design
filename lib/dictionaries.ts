@@ -15,6 +15,7 @@ const en = {
     search: 'Search motions…',
     library: 'Motions',
     styles: 'Themes',
+    icons: 'Icons',
     switchLang: '中文',
     switchLangLabel: 'Switch to Simplified Chinese',
     toDark: 'Switch to dark mode',
@@ -202,6 +203,54 @@ const en = {
       ],
     },
   },
+  icons: {
+    meta: {
+      title: 'Regional Icons',
+      // {n} is the number of icons.
+      description:
+        '{n} free SVG line icons for Malaysian and Southeast Asian businesses: red packet, ketupat, durian, teh tarik, hawker stall and more. Drawn on the Lucide grid, MIT licensed, searchable in English and Simplified Chinese.',
+    },
+    hero: {
+      // The middle part gets the terracotta underline.
+      title: ['Icons for ', 'local', ' businesses.'],
+      lede: 'Red packets, ketupat, durian, hawker stalls: {n} line icons for Malaysian and Southeast Asian sites. Drawn on the same 24px grid as Lucide, so they sit next to the icons you already use.',
+      count: '{n} icons',
+    },
+    search: {
+      label: 'Search icons',
+      placeholder: 'Search in English or 中文: durian, 红包, raya…',
+      results: '{n} shown',
+      empty: 'No icon matches that search.',
+    },
+    copy: { idle: 'Copy SVG', done: 'Copied', failed: 'Copy failed' },
+    download: 'Download',
+    detail: {
+      back: 'All icons',
+      readOther: '阅读简体中文版',
+      // {name} is the icon name; {tags} its other names.
+      title: '{name} icon',
+      metaTitle: '{name} Icon: Free SVG + React',
+      summary:
+        '{name}: a free line icon in SVG and React for Malaysian and Southeast Asian websites. Also known as {tags}. Drawn on the Lucide 24px grid, MIT licensed.',
+      aka: 'Also known as',
+      sizes: 'Sizes',
+      svg: 'SVG',
+      react: 'React component',
+      download: 'Download .svg',
+      more: 'More regional icons',
+      prev: 'Previous icon',
+      next: 'Next icon',
+    },
+    license: 'Free for personal and commercial use under the MIT licence. Original drawings, not traced from other icon sets.',
+    use: {
+      title: 'Use them in your project',
+      steps: [
+        'Search by name, festival or dish, in English or Chinese.',
+        'Copy the SVG, or download it as a file.',
+        'Paste it into your HTML or JSX. It draws in currentColor, so it takes the colour of the text around it; change stroke-width to match your other icons.',
+      ],
+    },
+  },
   footer: '© 2026 Design Library by twlworks · Demos and prompts are original work.',
 }
 
@@ -219,6 +268,7 @@ const zhCN: Dictionary = {
     search: '搜索动效…',
     library: '动效列表',
     styles: '主题',
+    icons: '图标',
     switchLang: 'EN',
     switchLangLabel: 'Switch to English',
     toDark: '切换到深色模式',
@@ -401,6 +451,50 @@ const zhCN: Dictionary = {
         '翻看各个主题，挑出最适合你品牌的那一个。',
         '复制它的提示词。提示词涵盖配色、字体、布局、组件和动效，语言跟随你正在阅读的版本。',
         '连同你自己的内容，一起粘贴到 Claude、Cursor 或任意 AI 编程工具里。',
+      ],
+    },
+  },
+  icons: {
+    meta: {
+      title: '本地图标',
+      description:
+        '{n} 个免费 SVG 线条图标，专为马来西亚和东南亚商家绘制：红包、马来粽、榴莲、拉茶、小贩档口等。与 Lucide 同一网格，MIT 授权，支持中英文搜索。',
+    },
+    hero: {
+      title: ['给', '本地', '生意用的图标。'],
+      lede: '红包、马来粽、榴莲、小贩档口：{n} 个为马来西亚和东南亚网站绘制的线条图标。与 Lucide 同样基于 24px 网格，可以和你正在用的图标放在一起。',
+      count: '共 {n} 个图标',
+    },
+    search: {
+      label: '搜索图标',
+      placeholder: '中英文都能搜：榴莲、红包、raya…',
+      results: '显示 {n} 个',
+      empty: '没有找到符合的图标。',
+    },
+    copy: { idle: '复制 SVG', done: '已复制', failed: '复制失败' },
+    download: '下载',
+    detail: {
+      back: '全部图标',
+      readOther: 'Read in English',
+      title: '{name}图标',
+      metaTitle: '{name}图标：免费 SVG + React',
+      summary: '免费的{name}线条图标，提供 SVG 和 React 代码，适合马来西亚和东南亚网站。也叫{tags}。基于 Lucide 24px 网格绘制，MIT 授权。',
+      aka: '也叫',
+      sizes: '尺寸',
+      svg: 'SVG',
+      react: 'React 组件',
+      download: '下载 .svg',
+      more: '更多本地图标',
+      prev: '上一个图标',
+      next: '下一个图标',
+    },
+    license: 'MIT 授权，个人和商业项目均可免费使用。全部为原创绘制，并非描摹其他图标库。',
+    use: {
+      title: '在项目里使用',
+      steps: [
+        '用名称、节日或食物搜索，中英文都可以。',
+        '复制 SVG，或下载成文件。',
+        '粘贴到 HTML 或 JSX 中。图标使用 currentColor，会跟随周围的文字颜色；可调整 stroke-width，与其他图标保持一致。',
       ],
     },
   },

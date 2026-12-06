@@ -2,6 +2,7 @@ import { getDictionary } from './dictionaries'
 import { fmt, locales, SITE_URL } from './i18n'
 import { groups, techLabel } from './motions'
 import { motions } from '@/motions'
+import { icons } from '@/icons'
 import { designStyles } from '@/styles'
 
 const heading = { en: 'English', 'zh-CN': '简体中文' } as const
@@ -30,6 +31,11 @@ export function llmsIndex() {
     for (const s of designStyles) {
       const c = s.i18n[locale]
       lines.push(`- [${c.name}](${SITE_URL}/${locale}/themes/${s.slug}): ${c.summary} (${c.bestFor.join(dict.sep)})`)
+    }
+    lines.push('', `## ${dict.icons.meta.title} (${heading[locale]})`, '')
+    for (const i of icons) {
+      const c = i.i18n[locale]
+      lines.push(`- [${c.name}](${SITE_URL}/${locale}/icons/${i.slug}): SVG ${SITE_URL}/icons/${i.slug}.svg (${c.tags.join(dict.sep)})`)
     }
     lines.push('', `## ${dict.group.browse} (${heading[locale]})`, '')
     for (const g of groups) lines.push(`- [${dict.groups[g].title}](${SITE_URL}/${locale}/animations/${g}): ${dict.groups[g].intro}`)
