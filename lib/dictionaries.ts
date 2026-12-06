@@ -1,14 +1,16 @@
 import type { Locale } from './i18n'
-import type { Component, Trigger } from './motions'
+import type { Component, Group, Trigger } from './motions'
 import type { PaletteRole } from './styles'
 
 const en = {
   brand: 'Design Library',
   meta: {
-    title: 'Design Library',
+    title: 'Web Animation Library with AI Prompts · CSS, GSAP, SVG',
     description:
-      'Live web animation demos for CSS, JavaScript, GSAP, SVG and Canvas, plus a library of website themes for small businesses. Every motion and theme comes with a copy-ready AI prompt in English and Simplified Chinese.',
+      'Live web animation demos in CSS, GSAP, SVG and Canvas. Each comes with source code and a copy-ready AI prompt for Claude, Cursor or any coding tool.',
   },
+  /** Joins short lists such as "Best for" in running text. */
+  sep: ', ',
   nav: {
     search: 'Search motions…',
     library: 'Motions',
@@ -20,7 +22,7 @@ const en = {
   },
   hero: {
     // The middle part gets the terracotta underline.
-    title: ['Motion you can ', 'copy', ' into any prompt.'],
+    title: ['Web animations you can ', 'copy', ' as an AI prompt.'],
     lede: 'Live demos of web animations. Each one comes with its source and a prompt you can paste into an AI coding tool, written in the language you read.',
     count: '{n} motions',
   },
@@ -72,6 +74,30 @@ const en = {
     source: 'Source',
     added: 'Added',
     readOther: '阅读简体中文版',
+    related: 'More like this',
+    metaTitle: '{title}: {tech} {trigger} Animation + AI Prompt',
+    metaDesc: '{summary} {tech} source code and a copy-ready AI prompt included.',
+  },
+  groups: {
+    text: { title: 'Text Animations', intro: 'Headlines and labels that type out, scramble, flip like a split-flap board, glitch, count up or reveal letter by letter as you scroll.' },
+    button: { title: 'Button Animations', intro: 'Hover, press and click effects for buttons: magnetic pull, ripples, jelly squash, 3D press, loading and send states, and hold- or slide-to-confirm.' },
+    form: { title: 'Form & Control Animations', intro: 'Feedback for inputs and controls: checkboxes, toggles, floating labels, steppers, range bubbles, star ratings, an expanding search and an error shake.' },
+    card: { title: 'Card Animations', intro: 'Cards that tilt toward the pointer, flip, catch a spotlight or a holographic sheen, fan out, stack, swipe away or shimmer while loading.' },
+    image: { title: 'Image Animations', intro: 'Image effects: Ken Burns pans, clip-path reveals, hover zoom and pan, zoom on scroll, and a before/after comparison slider.' },
+    svg: { title: 'SVG & Shape Animations', intro: 'Vector shapes in motion: line drawing, paths drawn on scroll, progress rings, growing bar charts, audio bars, a radar sweep and a success check.' },
+    background: { title: 'Background Animations', intro: 'Backgrounds that move behind your content: drifting gradients, particles, bokeh, dot grids, retro grids, matrix rain, parallax layers and confetti.' },
+    layout: { title: 'Layout Animations', intro: 'Motion for page structure: accordions, drawers, bottom sheets, modals, a command palette, sticky stacks, marquees, horizontal scroll and loading bars.' },
+    cursor: { title: 'Cursor Animations', intro: 'Custom cursors that trail, follow, blend with the page or snap to a crosshair, plus eyes that watch the pointer and a magnifier lens.' },
+    css: { title: 'CSS Animations', intro: 'Effects built with CSS transitions, keyframes and custom properties, with a few lines of React to wire up state.' },
+    js: { title: 'JavaScript Animations', intro: 'Effects driven by JavaScript and requestAnimationFrame, for motion that depends on pointer position, physics or timing that CSS cannot express.' },
+    gsap: { title: 'GSAP Animations', intro: 'Timelines, staggers and scroll-linked motion built with GSAP and ScrollTrigger.' },
+    canvas: { title: 'Canvas Animations', intro: 'Particle systems and generative visuals drawn frame by frame on an HTML canvas.' },
+  } satisfies Record<Group, { title: string; intro: string }>,
+  group: {
+    metaTitle: '{title}: {n} Examples with AI Prompts',
+    tail: 'Every demo runs live and comes with its source code and a copy-ready AI prompt.',
+    back: 'All motions',
+    browse: 'Browse by type',
   },
   palette: {
     label: 'Search motions',
@@ -111,12 +137,13 @@ const en = {
   styles: {
     meta: {
       title: 'Theme Library',
+      fullTitle: '{n} Website Themes for Small Businesses + AI Prompts',
       description:
-        '15 website themes for small businesses, each shown on a business it suits, from Swiss minimal to Nanyang heritage. Every theme comes with a copy-ready AI prompt in English and Simplified Chinese.',
+        '{n} website themes for small businesses, each shown on a business it suits, from Swiss minimal to Nanyang heritage. Every theme comes with a copy-ready AI prompt.',
     },
     hero: {
       // The middle part gets the terracotta underline; {n} is the number of themes.
-      title: ['One layout, ', '{n}', ' themes.'],
+      title: ['', '{n}', ' website themes, one layout.'],
       lede: '{n} themes, each dressed as a business it suits. Find the one that looks most like yours, copy its prompt into an AI coding tool, and your own page follows.',
       count: '{n} themes',
     },
@@ -149,6 +176,8 @@ const en = {
       prev: 'Previous theme',
       next: 'Next theme',
       readOther: '阅读简体中文版',
+      metaTitle: '{name} Website Theme + AI Prompt',
+      metaDesc: '{summary} Best for {bestFor}.',
     },
     roles: {
       bg: 'Background',
@@ -181,10 +210,11 @@ export type Dictionary = typeof en
 const zhCN: Dictionary = {
   brand: 'Design Library',
   meta: {
-    title: 'Design Library',
+    title: '网页动效库：CSS、GSAP、SVG 动画 + AI 提示词',
     description:
-      '可交互的网页动效演示，涵盖 CSS、JavaScript、GSAP、SVG 与 Canvas，以及适合小商家网站的网站主题库。每个动效和主题都附带可直接复制的 AI 提示词，支持简体中文与英文。',
+      '可交互的网页动效演示，涵盖 CSS、GSAP、SVG 与 Canvas。每个动效都附带源代码和可直接复制的 AI 提示词，适用于 Claude、Cursor 等 AI 编程工具。',
   },
+  sep: '、',
   nav: {
     search: '搜索动效…',
     library: '动效列表',
@@ -247,6 +277,30 @@ const zhCN: Dictionary = {
     source: '源代码',
     added: '收录于',
     readOther: 'Read in English',
+    related: '相似动效',
+    metaTitle: '{title}：{tech} {trigger}动效 + AI 提示词',
+    metaDesc: '{summary}附 {tech} 源代码和可直接复制的 AI 提示词。',
+  },
+  groups: {
+    text: { title: '文字动效', intro: '会打字、乱码解码、像翻牌板一样翻转、故障闪烁、数字滚动，或随滚动逐字显现的标题和文字。' },
+    button: { title: '按钮动效', intro: '按钮的悬停、按下与点击效果：磁吸、涟漪、果冻回弹、3D 按压、加载与发送状态，以及长按或滑动确认。' },
+    form: { title: '表单与控件动效', intro: '输入框与控件的反馈动效：复选框、开关、浮动标签、步进器、滑块气泡、星级评分、展开式搜索和错误抖动。' },
+    card: { title: '卡片动效', intro: '会朝指针倾斜、翻转、追光、泛出镭射光泽、扇形展开、堆叠、滑走，或在加载时闪烁的卡片。' },
+    image: { title: '图片动效', intro: '图片效果：Ken Burns 推移、clip-path 揭示、悬停放大平移、滚动缩放，以及前后对比滑块。' },
+    svg: { title: 'SVG 与图形动效', intro: '矢量图形动效：线条描绘、随滚动绘制的路径、进度环、增长的柱状图、音频律动条、雷达扫描和成功对勾。' },
+    background: { title: '背景动效', intro: '在内容后方流动的背景：渐变漂移、粒子、散景光斑、点阵、复古网格、矩阵代码雨、视差图层和彩带。' },
+    layout: { title: '布局动效', intro: '页面结构的动效：手风琴、侧边抽屉、底部面板、弹窗、命令面板、粘性堆叠、跑马灯、横向滚动和顶部加载条。' },
+    cursor: { title: '光标动效', intro: '会拖尾、跟随、与页面混合或变成十字准星的自定义光标，还有盯着指针的眼睛和放大镜。' },
+    css: { title: 'CSS 动画', intro: '用 CSS 过渡、关键帧和自定义属性实现的效果，只需几行 React 处理状态。' },
+    js: { title: 'JavaScript 动画', intro: '由 JavaScript 和 requestAnimationFrame 驱动的效果，适合依赖指针位置、物理或时序、CSS 无法表达的动效。' },
+    gsap: { title: 'GSAP 动画', intro: '用 GSAP 与 ScrollTrigger 实现的时间线、交错动画和滚动联动效果。' },
+    canvas: { title: 'Canvas 动画', intro: '在 HTML canvas 上逐帧绘制的粒子系统和生成式视觉效果。' },
+  },
+  group: {
+    metaTitle: '{title}：{n} 个示例 + AI 提示词',
+    tail: '每个演示都可以直接交互，并附带源代码和可直接复制的 AI 提示词。',
+    back: '全部动效',
+    browse: '按类型浏览',
   },
   palette: {
     label: '搜索动效',
@@ -286,11 +340,12 @@ const zhCN: Dictionary = {
   styles: {
     meta: {
       title: '主题库',
+      fullTitle: '{n} 个小商家网站主题 + AI 提示词',
       description:
-        '15 个适合小商家的网站主题，每个都穿在一家适合它的店上：从瑞士极简到南洋老字号。每个主题都附带可直接复制的 AI 提示词，支持简体中文与英文。',
+        '{n} 个适合小商家的网站主题，每个都穿在一家适合它的店上：从瑞士极简到南洋老字号。每个主题都附带可直接复制的 AI 提示词。',
     },
     hero: {
-      title: ['一个版式，', '{n}', ' 个主题。'],
+      title: ['', '{n}', ' 个网站主题，一个版式。'],
       lede: '{n} 个主题，各自穿在一家适合它的店上。找到最像你生意的那一个，把提示词复制到 AI 编程工具里，你的网页就能照着改。',
       count: '共 {n} 个主题',
     },
@@ -323,6 +378,8 @@ const zhCN: Dictionary = {
       prev: '上一个主题',
       next: '下一个主题',
       readOther: 'Read in English',
+      metaTitle: '{name}网站主题 + AI 提示词',
+      metaDesc: '{summary}适合{bestFor}。附可直接复制的 AI 提示词。',
     },
     roles: {
       bg: '背景',
