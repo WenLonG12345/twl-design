@@ -231,7 +231,7 @@ main { display: block; }
 .iconcard:hover { border-color: var(--color-rule-2); color: var(--color-accent-text); }
 .iconcard__glyph svg { display: block; width: 48px; height: 48px; }
 .iconcard__name { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); text-align: center; }
-.iconcard__actions { display: flex; align-items: center; gap: var(--space-sm); }
+.iconcard__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-xs) var(--space-sm); }
 .icongrid__note { font-size: var(--text-sm); color: var(--color-muted); }
 .iconcard__name { text-decoration: none; }
 .iconcard__name:hover { color: var(--color-accent-text); }
@@ -258,6 +258,58 @@ main { display: block; }
 }
 .iconmore__link:hover { border-color: var(--color-accent); color: var(--color-accent-text); }
 .iconmore__link svg { flex: none; width: 24px; height: 24px; }
+
+/* ---------- Icon motions ----------
+   Load: every stroke draws in, a beat apart per shape (pathLength="1" from iconDisplay() in icons/index.ts).
+   Hover: each icon plays its own motion, named by data-motion. It moves the part marked .m, or the whole icon when
+   there is none. --m names the keyframes, --o the pivot, --n the repeat count. The hover rule keeps icon-draw in the
+   list, so the load animation isn't replayed when the pointer leaves. */
+@keyframes icon-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes m-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes m-swing { 20% { rotate: 14deg; } 45% { rotate: -10deg; } 70% { rotate: 5deg; } 85% { rotate: -2deg; } }
+@keyframes m-sway { 25% { rotate: -7deg; } 60% { rotate: 5deg; } 85% { rotate: -2deg; } }
+@keyframes m-bounce { 30% { translate: 0 -3px; } 50% { translate: 0 0; scale: 1.06 .94; } 65% { translate: 0 -1.5px; scale: 1; } 80% { translate: 0 0; } }
+@keyframes m-pop { 35% { scale: 1.18; } 60% { scale: .94; } 80% { scale: 1.04; } }
+@keyframes m-spin { to { rotate: 1turn; } }
+@keyframes m-wiggle { 15% { rotate: -10deg; } 35% { rotate: 9deg; } 55% { rotate: -6deg; } 75% { rotate: 3deg; } }
+@keyframes m-shake { 15%, 55% { translate: -1.5px 0; } 35%, 75% { translate: 1.5px 0; } }
+@keyframes m-beat { 20%, 60% { scale: 1.12; } 40%, 80% { scale: .97; } }
+@keyframes m-tilt { 40%, 60% { rotate: -22deg; } }
+@keyframes m-lift { 35%, 55% { translate: 0 -3.5px; } 75% { translate: 0 .5px; } }
+@keyframes m-rise { 0% { translate: 0 2px; opacity: 0; } 40% { opacity: 1; } 100% { translate: 0 -2.5px; opacity: 0; } }
+@keyframes m-flicker { 0%, 100% { scale: 1; opacity: 1; } 25% { scale: .85 1.15; } 50% { scale: 1.1 .9; opacity: .7; } 75% { scale: .95 1.08; } }
+@keyframes m-float { 50% { translate: 0 -2.5px; } }
+@keyframes m-flip { 50% { scale: -1 1; } }
+
+[data-motion='draw'] { --m: m-draw; }
+[data-motion='swing'] { --m: m-swing; --o: 50% 0; }
+[data-motion='sway'] { --m: m-sway; --o: 50% 100%; }
+[data-motion='bounce'] { --m: m-bounce; --o: 50% 100%; }
+[data-motion='pop'] { --m: m-pop; }
+[data-motion='spin'] { --m: m-spin; }
+[data-motion='wiggle'] { --m: m-wiggle; }
+[data-motion='shake'] { --m: m-shake; }
+[data-motion='beat'] { --m: m-beat; }
+[data-motion='tilt'] { --m: m-tilt; --o: 60% 70%; }
+[data-motion='lift'] { --m: m-lift; }
+[data-motion='rise'] { --m: m-rise; --n: infinite; --d: 1.2s; --ease: linear; }
+[data-motion='flicker'] { --m: m-flicker; --o: 50% 100%; --n: infinite; --d: 600ms; --ease: linear; }
+[data-motion='float'] { --m: m-float; --n: infinite; --d: 1.6s; --ease: ease-in-out; }
+[data-motion='flip'] { --m: m-flip; }
+
+.draw svg * { animation: icon-draw 900ms var(--ease-out) backwards; }
+.draw svg > :nth-child(2) { animation-delay: 90ms; }
+.draw svg > :nth-child(3) { animation-delay: 180ms; }
+.draw svg > :nth-child(4) { animation-delay: 270ms; }
+.draw svg > :nth-child(n + 5) { animation-delay: 360ms; }
+.draw :is(.m, svg:not(:has(.m))) { transform-box: fill-box; transform-origin: var(--o, center); }
+:is(.iconcard:hover, .iconcard:focus-within, .iconstage:hover) .draw svg:not(:has(.m)) {
+  animation: var(--m) var(--d, 800ms) var(--ease, var(--ease-out)) var(--n, 1);
+}
+:is(.iconcard:hover, .iconcard:focus-within, .iconstage:hover) .draw .m {
+  animation: icon-draw 900ms var(--ease-out) backwards, var(--m) var(--d, 800ms) var(--ease, var(--ease-out)) var(--n, 1);
+}
+@media (prefers-reduced-motion: reduce) { .draw svg, .draw svg * { animation: none !important; } }
 
 /* ---------- Charcoal band (the page's one dark beat in light mode) ---------- */
 .dark { margin-top: var(--space-4xl); background: var(--stage-bg); color: var(--stage-ink); }

@@ -7,7 +7,7 @@ import { fmt, type Locale } from '@/lib/i18n'
 import CopyButton from './CopyButton'
 
 /** `terms` holds the slug, names and tags in every locale, so either language finds the icon. */
-type Item = { slug: string; name: string; svg: string; terms: string }
+type Item = { slug: string; name: string; svg: string; display: string; terms: string }
 
 export default function IconGrid({ locale, items, dict }: { locale: Locale; items: Item[]; dict: Dictionary['icons'] }) {
   const [query, setQuery] = useState('')
@@ -38,7 +38,7 @@ export default function IconGrid({ locale, items, dict }: { locale: Locale; item
           {shown.map((i) => (
             <li key={i.slug} className="iconcard">
               {/* Our own static markup from icons/index.ts, not user input. */}
-              <span className="iconcard__glyph" aria-hidden="true" dangerouslySetInnerHTML={{ __html: i.svg }} />
+              <span className="iconcard__glyph draw" aria-hidden="true" dangerouslySetInnerHTML={{ __html: i.display }} />
               <Link className="iconcard__name" href={`/${locale}/icons/${i.slug}`}>
                 {i.name}
               </Link>
