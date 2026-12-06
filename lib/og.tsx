@@ -145,6 +145,16 @@ function Showcase({ locale }: { locale: Locale }) {
   )
 }
 
+/** Right panel for an icon page: the icon itself, large, on a charcoal stage. */
+export function IconVisual({ svg }: { svg: string }) {
+  const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.replace('currentColor', C.stageInk))}`
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 440, margin: '40px 40px 40px 0', borderRadius: 28, background: C.charcoal }}>
+      <img src={src} width={280} height={280} alt="" />
+    </div>
+  )
+}
+
 /** Every string drawn on the card, so the font requests subset to exactly these glyphs. */
 const showcaseText = (locale: Locale) =>
   SHOWCASE.map((slug) => {
@@ -165,8 +175,15 @@ async function googleFont(family: string, weight: number, text: string) {
   }
 }
 
-export async function renderOg({ title, subtitle, footer, locale }: { title: string; subtitle: string; footer: string; locale: Locale }) {
-  const all = `Design Library${title}${subtitle}${footer}${showcaseText(locale)}`
+/** `visual` replaces the motion showcase on the right, e.g. with IconVisual. */
+export async function renderOg({
+  title,
+  subtitle,
+  footer,
+  locale,
+  visual,
+}: { title: string; subtitle: string; footer: string; locale: Locale; visual?: React.ReactNode }) {
+  const all = `Design Library${title}${subtitle}${footer}${visual ? '' : showcaseText(locale)}`
   const fonts = (
     await Promise.all([
       googleFont('Outfit', 600, all).then((data) => data && { name: 'Outfit', data, weight: 600 as const }),
@@ -196,7 +213,7 @@ export async function renderOg({ title, subtitle, footer, locale }: { title: str
           </div>
           <span style={{ fontSize: 22, color: C.ink2 }}>{footer}</span>
         </div>
-        <Showcase locale={locale} />
+        {visual ?? <Showcase locale={locale} />}
       </div>
     ),
     { ...ogSize, fonts },

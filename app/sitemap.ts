@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { languageAlternates, locales, SITE_URL } from '@/lib/i18n'
 import { motions } from '@/motions'
+import { icons } from '@/icons'
 import { designStyles } from '@/styles'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...motions.map((m) => ({ path: `/motion/${m.slug}`, lastModified: m.added })),
     { path: '/themes', lastModified: designStyles.map((s) => s.added).sort().at(-1) },
     ...designStyles.map((s) => ({ path: `/themes/${s.slug}`, lastModified: s.added })),
+    { path: '/icons', lastModified: icons.map((i) => i.added).sort().at(-1) },
+    ...icons.map((i) => ({ path: `/icons/${i.slug}`, lastModified: i.added })),
   ]
   return paths.flatMap(({ path, lastModified }) =>
     locales.map((locale) => ({

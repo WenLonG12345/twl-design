@@ -27,7 +27,7 @@ export function llmsIndex() {
     }
     lines.push('')
   }
-  lines.push('## Optional', '', `- [Full prompts](${SITE_URL}/llms-full.txt): every motion with its complete AI prompt in both languages`, '')
+  lines.push('## Optional', '', `- [Full prompts](${SITE_URL}/llms-full.txt): every motion with its complete AI prompt in both languages`, `- [Regional icons](${SITE_URL}/en/icons): free SVG line icons for Malaysian and Southeast Asian businesses`, '')
   return lines.join('\n')
 }
 

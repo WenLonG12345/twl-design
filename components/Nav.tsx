@@ -96,6 +96,9 @@ export default function Nav({
           <Link className="nav__link" href={`/${locale}/themes`}>
             {dict.nav.styles}
           </Link>
+          <Link className="nav__link" href={`/${locale}/icons`}>
+            {dict.nav.icons}
+          </Link>
           <Link className="nav__lang" href={otherHref} hrefLang={other} lang={other} aria-label={dict.nav.switchLangLabel}>
             {dict.nav.switchLang}
           </Link>
