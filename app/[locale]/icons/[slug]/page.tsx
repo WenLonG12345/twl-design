@@ -8,7 +8,7 @@ import { getDictionary } from '@/lib/dictionaries'
 import { highlightSource } from '@/lib/highlight'
 import { fill, hasLocale, languageAlternates, locales, otherLocale, SITE_URL, type Locale } from '@/lib/i18n'
 import { breadcrumbs, publisher } from '@/lib/schema'
-import { getIcon, iconFile, iconJsx, icons, iconSvg, type RegionalIcon } from '@/icons'
+import { getIcon, iconDisplay, iconFile, iconJsx, icons, iconSvg, type RegionalIcon } from '@/icons'
 
 export const generateStaticParams = () => locales.flatMap((locale) => icons.map((i) => ({ locale, slug: i.slug })))
 
@@ -103,7 +103,7 @@ export default async function IconPage({ params }: PageProps<'/[locale]/icons/[s
       <div className="detail__body">
         <div className="iconstage">
           {/* Our own static markup from icons/index.ts, not user input. */}
-          <span className="iconstage__glyph" dangerouslySetInnerHTML={{ __html: svg }} />
+          <span className="iconstage__glyph draw" dangerouslySetInnerHTML={{ __html: iconDisplay(icon) }} />
           <ul className="iconsizes" aria-label={t.detail.sizes}>
             {sizes.map((px) => (
               <li key={px}>

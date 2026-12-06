@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd'
 import { getDictionary } from '@/lib/dictionaries'
 import { fmt, hasLocale, languageAlternates, locales, SITE_URL } from '@/lib/i18n'
 import { breadcrumbs, publisher } from '@/lib/schema'
-import { icons, iconSvg } from '@/icons'
+import { iconDisplay, icons, iconSvg } from '@/icons'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/icons'>): Promise<Metadata> {
   const { locale } = await params
@@ -30,6 +30,7 @@ export default async function IconsPage({ params }: PageProps<'/[locale]/icons'>
     slug: icon.slug,
     name: icon.i18n[locale].name,
     svg: iconSvg(icon),
+    display: iconDisplay(icon),
     terms: [icon.slug, ...locales.flatMap((l) => [icon.i18n[l].name, ...icon.i18n[l].tags])].join(' ').toLowerCase(),
   }))
 
