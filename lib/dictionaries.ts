@@ -20,6 +20,11 @@ const en = {
     switchLangLabel: 'Switch to Simplified Chinese',
     toDark: 'Switch to dark mode',
     toLight: 'Switch to light mode',
+    menu: 'Menu',
+    closeMenu: 'Close menu',
+    language: 'Language',
+    switchLangFull: '简体中文',
+    appearance: 'Dark mode',
   },
   hero: {
     // The middle part gets the terracotta underline.
@@ -273,6 +278,11 @@ const zhCN: Dictionary = {
     switchLangLabel: 'Switch to English',
     toDark: '切换到深色模式',
     toLight: '切换到浅色模式',
+    menu: '菜单',
+    closeMenu: '关闭菜单',
+    language: '语言',
+    switchLangFull: 'English',
+    appearance: '深色模式',
   },
   hero: {
     title: ['网页动效，', '复制', '即可生成。'],

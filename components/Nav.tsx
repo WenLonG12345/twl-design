@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowDown, ArrowUp } from 'lucide-react'
+import { ArrowDown, ArrowUp, Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -25,11 +25,27 @@ export default function Nav({
   const router = useRouter()
   const pathname = usePathname()
   const dialog = useRef<HTMLDialogElement>(null)
+  const drawer = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const other = otherLocale(locale)
   // shortcut: the switch is a plain link; persist the choice in a cookie if "/" should remember it.
   const otherHref = pathname.replace(/^\/(en|zh-CN)(?=\/|$)/, `/${other}`)
+
+  // which section the page belongs to: motions live at /{locale}, /motion/* and /animations/*
+  const rest = pathname.replace(/^\/(en|zh-CN)/, '')
+  const section = rest.startsWith('/themes') ? 'themes' : rest.startsWith('/icons') ? 'icons' : 'motions'
+  const links = [
+    { key: 'motions', href: `/${locale}`, label: dict.nav.library },
+    { key: 'themes', href: `/${locale}/themes`, label: dict.nav.styles },
+    { key: 'icons', href: `/${locale}/icons`, label: dict.nav.icons },
+  ] as const
+  const closeDrawer = () => drawer.current?.close()
+
+  // a client-side navigation (or the back button) leaves the drawer open otherwise
+  useEffect(() => {
+    drawer.current?.close()
+  }, [pathname])
 
   const q = query.trim().toLowerCase()
   const results = items.filter((m) =>
@@ -90,21 +106,79 @@ export default function Nav({
           </span>
         </button>
         <nav className="nav__right" aria-label="Primary">
-          <Link className="nav__link nav__link--home" href={`/${locale}`}>
-            {dict.nav.library}
-          </Link>
-          <Link className="nav__link" href={`/${locale}/themes`}>
-            {dict.nav.styles}
-          </Link>
-          <Link className="nav__link" href={`/${locale}/icons`}>
-            {dict.nav.icons}
-          </Link>
+          {links.map((l) => (
+            <Link key={l.key} className="nav__link" href={l.href} aria-current={section === l.key ? 'page' : undefined}>
+              {l.label}
+            </Link>
+          ))}
           <Link className="nav__lang" href={otherHref} hrefLang={other} lang={other} aria-label={dict.nav.switchLangLabel}>
             {dict.nav.switchLang}
           </Link>
           <ThemeToggle labels={dict.nav} />
         </nav>
+        <button
+          type="button"
+          className="nav__menu"
+          aria-label={dict.nav.menu}
+          aria-haspopup="dialog"
+          aria-controls="nav-drawer"
+          onClick={() => drawer.current?.showModal()}
+        >
+          <Menu aria-hidden="true" />
+        </button>
       </div>
+
+      <dialog
+        ref={drawer}
+        id="nav-drawer"
+        className="drawer"
+        aria-label={dict.nav.menu}
+        onClick={(e) => e.target === drawer.current && closeDrawer()}
+      >
+        <div className="drawer__panel">
+          <div className="drawer__head">
+            <span className="drawer__title">{dict.nav.menu}</span>
+            <button type="button" className="drawer__close" aria-label={dict.nav.closeMenu} onClick={closeDrawer}>
+              <X aria-hidden="true" />
+            </button>
+          </div>
+          <nav aria-label={dict.nav.menu}>
+            <ul className="drawer__links">
+              {links.map((l) => (
+                <li key={l.key}>
+                  <Link
+                    className="drawer__link"
+                    href={l.href}
+                    aria-current={section === l.key ? 'page' : undefined}
+                    onClick={closeDrawer}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="drawer__prefs">
+            <div className="drawer__row">
+              <span>{dict.nav.language}</span>
+              <Link
+                className="nav__lang"
+                href={otherHref}
+                hrefLang={other}
+                lang={other}
+                aria-label={dict.nav.switchLangLabel}
+                onClick={closeDrawer}
+              >
+                {dict.nav.switchLangFull}
+              </Link>
+            </div>
+            <div className="drawer__row">
+              <span>{dict.nav.appearance}</span>
+              <ThemeToggle labels={dict.nav} />
+            </div>
+          </div>
+        </div>
+      </dialog>
 
       <dialog
         ref={dialog}

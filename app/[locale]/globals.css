@@ -1,5 +1,6 @@
 /* Hallmark · genre: modern-minimal · macrostructure: Component Playground · theme: custom "Cream Paper" (+ dark) · enrichment: none · nav: N13 · footer: Ft2
  * Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4
+ * Hallmark · phones (<=640): nav links, language and theme move into a right-hand <dialog> drawer; tablet/desktop keep N13 inline.
  * Hallmark · audit 2026-12-06 (polish): nav fits 320-1280 (34), field edges 3:1 + FAB label 5.3:1 (40), code colours tokenised (48), footer links listed (63), labels in the body face (67).
  *   Not changed on purpose: theme previews (StylePreview.module.css) imitate other styles; OG images are not interactive (26a); "01 / 15" is a counter, not an eyebrow (54).
  */
@@ -75,6 +76,8 @@ main { display: block; }
 .nav__right { display: flex; align-items: center; gap: var(--space-sm); }
 .nav__link { display: inline-flex; align-items: center; height: 36px; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); text-decoration: none; white-space: nowrap; padding: 0 var(--space-xs); }
 .nav__link:hover { color: var(--color-accent-text); }
+.nav__link[aria-current='page'] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nav__menu { display: none; }
 .nav__lang, .themetoggle {
   display: inline-grid; place-items: center; height: 36px; min-width: 36px; padding: 0 var(--space-sm);
   border: 1px solid var(--color-rule-2); border-radius: var(--radius-sm); background: none;
@@ -112,6 +115,46 @@ main { display: block; }
 .cmdk__item[aria-selected='true'] { background: var(--color-accent-soft); }
 .cmdk__meta { font: 400 var(--text-xs) / 1.6 var(--font-mono); color: var(--color-muted); white-space: nowrap; }
 .cmdk__empty { padding: var(--space-lg); text-align: center; color: var(--color-muted); }
+/* Phone nav drawer (native <dialog>: focus trap, Esc, inert page behind) */
+.drawer {
+  position: fixed; inset: 0 0 0 auto; width: min(320px, calc(100% - 48px)); max-width: none; height: 100%; max-height: none;
+  margin: 0; padding: 0; border: 0; border-left: 1px solid var(--color-rule-2);
+  background: var(--color-card); color: var(--color-ink-2);
+  box-shadow: -24px 0 60px -36px var(--color-shadow);
+}
+.drawer::backdrop { background: var(--color-scrim); }
+.drawer[open] { animation: drawer-in var(--dur-long) var(--ease-out); }
+.drawer[open]::backdrop { animation: fade-in var(--dur-short) var(--ease-out); }
+@keyframes drawer-in { from { transform: translateX(100%); } }
+@keyframes fade-in { from { opacity: 0; } }
+html:has(.drawer[open]) { overflow: hidden; }
+.drawer__panel { display: grid; grid-template-rows: auto auto 1fr; height: 100%; padding: 0 var(--space-md) max(var(--space-lg), env(safe-area-inset-bottom)); }
+.drawer__head { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: var(--rule-1); }
+.drawer__title { font: 600 var(--text-base) / 1 var(--font-display); color: var(--color-ink); }
+.drawer__close {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; margin-right: calc(var(--space-2xs) * -1);
+  border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-ink); cursor: var(--cursor-pointer);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.drawer__close:hover { background: var(--color-paper-2); }
+.drawer__close:active { background: var(--color-paper-3); }
+.drawer__close svg { width: 22px; height: 22px; }
+.drawer__links { display: grid; gap: var(--space-2xs); padding: var(--space-md) 0; list-style: none; border-bottom: var(--rule-1); }
+.drawer__link {
+  display: flex; align-items: center; height: 48px; padding: 0 var(--space-sm); border-radius: var(--radius-sm);
+  font: 600 var(--text-xl) / 1 var(--font-display); letter-spacing: -0.015em; color: var(--color-ink); text-decoration: none;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.drawer__link:hover { background: var(--color-paper-2); }
+.drawer__link:active { background: var(--color-paper-3); }
+.drawer__link[aria-current='page'] { background: var(--color-accent-soft); color: var(--color-accent-text); }
+.drawer__prefs { display: grid; align-content: start; gap: var(--space-xs); padding-top: var(--space-md); }
+.drawer__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 44px; padding: 0 var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.drawer__row .nav__lang, .drawer__row .themetoggle { height: 40px; min-width: 40px; }
+@media (min-width: 641px) { .drawer { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open], .drawer[open]::backdrop { animation: none; }
+}
 .cmdk__foot { display: flex; gap: var(--space-md); padding: var(--space-xs) var(--space-md); border-top: var(--rule-1); font-size: var(--text-xs); color: var(--color-muted); }
 
 /* ---------- Buttons: default · hover · focus · active · disabled · success · error ---------- */
@@ -444,26 +487,31 @@ main { display: block; }
   .hero, .dark__inner, .detail__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .hero { padding-top: var(--space-3xl); }
 }
-/* Nav: tablets fold search to an icon; phones also drop Motions (the brand links there) and, under 480, the brand name */
+/* Nav: tablets fold search to an icon; phones move the links, language and theme into the drawer */
 @media (max-width: 900px) {
   .searchpill { width: 36px; height: 36px; margin-left: auto; padding: 0; justify-content: center; }
   .searchpill__text, .searchpill__kbd { display: none; }
 }
 @media (max-width: 640px) {
   .nav__inner { gap: var(--space-xs); }
-  .nav__right { gap: var(--space-xs); }
-  .nav__link--home { display: none; }
+  .nav__right { display: none; }
+  .searchpill { margin-right: 0; }
+  .nav__menu {
+    display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; margin-right: calc(var(--space-2xs) * -1);
+    border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-ink); cursor: var(--cursor-pointer);
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .nav__menu:hover { background: var(--color-paper-2); }
+  .nav__menu:active { background: var(--color-paper-3); }
+  .nav__menu svg { width: 22px; height: 22px; }
   .filters__count { margin-left: 0; }
   .select { flex: 1; min-width: 0; }
   .select select { width: 100%; }
   .cmdk { margin-top: 8vh; }
   .cmdk__foot { display: none; }
 }
-@media (max-width: 480px) {
-  .nav__brandText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
 @media (max-width: 360px) {
-  .nav__link { padding: 0; }
+  .nav__brand { font-size: var(--text-base); }
 }
 
 @media (prefers-reduced-motion: reduce) {
