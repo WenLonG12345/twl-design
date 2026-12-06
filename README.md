@@ -21,7 +21,7 @@ Ideas and new motions are both welcome.
 ### Suggest an idea
 
 - On the site, press **Suggest a motion** (the round button, bottom right). It opens a prefilled issue in this repo for you to post.
-- Or [open an issue](https://github.com/WenLonG12345/twl-motions/issues/new) yourself. Title it `Idea: <effect name>`, then describe what moves, when it plays (on hover, on scroll, in a loop…) and where you saw it. A link or a screen recording helps a lot.
+- Or [open an issue](https://github.com/WenLonG12345/twl-design/issues/new) yourself. Title it `Idea: <effect name>`, then describe what moves, when it plays (on hover, on scroll, in a loop…) and where you saw it. A link or a screen recording helps a lot.
 - Search the existing issues first, in case someone has already suggested it.
 
 ### Build a motion
