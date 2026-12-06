@@ -8,6 +8,12 @@ export type Tech = (typeof techs)[number]
 export type Component = (typeof components)[number]
 export type Trigger = (typeof triggers)[number]
 
+/** A listing page: every component and every tech gets one, at /[locale]/animations/<group>. */
+export const groups = [...components, ...techs] as const
+export type Group = (typeof groups)[number]
+export const isGroup = (value: string): value is Group => (groups as readonly string[]).includes(value)
+export const inGroup = (m: { component: Component; tech: Tech }, g: Group) => m.component === g || m.tech === g
+
 export const techLabel: Record<Tech, string> = { css: 'CSS', js: 'JS', gsap: 'GSAP', canvas: 'Canvas' }
 
 /** Text that changes with the locale: card copy, the AI prompt, and words shown inside the demo. */

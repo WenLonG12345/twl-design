@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation'
+import JsonLd from '@/components/JsonLd'
 import Library from '@/components/Library'
 import { getDictionary } from '@/lib/dictionaries'
 import { fmt, hasLocale, SITE_URL } from '@/lib/i18n'
+import { publisher } from '@/lib/schema'
 import { motionsFor } from '@/motions'
 
 export default async function Home({ params }: PageProps<'/[locale]'>) {
@@ -14,7 +16,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: dict.meta.title,
-    publisher: { '@type': 'Organization', name: 'twlworks', url: 'https://www.twlworks.com' },
+    publisher,
     description: dict.meta.description,
     inLanguage: locale,
     url: `${SITE_URL}/${locale}`,
@@ -31,9 +33,11 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      <JsonLd
+        data={[
+          jsonLd,
+          { '@context': 'https://schema.org', '@type': 'WebSite', name: dict.brand, url: `${SITE_URL}/${locale}`, inLanguage: locale, publisher },
+        ]}
       />
       <section className="hero">
         <h1 className="hero__title">

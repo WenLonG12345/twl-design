@@ -3,9 +3,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CopyButton from '@/components/CopyButton'
+import JsonLd from '@/components/JsonLd'
 import StylePreview from '@/components/StylePreview'
 import { getDictionary } from '@/lib/dictionaries'
-import { hasLocale, languageAlternates, locales, otherLocale, SITE_URL } from '@/lib/i18n'
+import { fill, hasLocale, languageAlternates, locales, otherLocale, SITE_URL } from '@/lib/i18n'
+import { breadcrumbs, publisher } from '@/lib/schema'
 import { cjkFontsHref, styleFontVars } from '@/lib/styleFonts'
 import { getMotion } from '@/motions'
 import { designStyles, getStyle } from '@/styles'
@@ -18,12 +20,13 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/themes/[
   const style = getStyle(slug)
   if (!hasLocale(locale) || !style) return {}
   const copy = style.i18n[locale]
-  const { brand, styles } = getDictionary(locale)
+  const { brand, sep, styles } = getDictionary(locale)
+  const description = fill(styles.detail.metaDesc, { summary: copy.summary, bestFor: copy.bestFor.join(sep) })
   return {
-    title: `${copy.name} · ${styles.meta.title}`,
-    description: copy.summary,
+    title: { absolute: fill(styles.detail.metaTitle, { name: copy.name }) },
+    description,
     alternates: { canonical: `/${locale}/themes/${slug}`, languages: languageAlternates(`/themes/${slug}`) },
-    openGraph: { type: 'article', siteName: brand, title: copy.name, description: copy.summary },
+    openGraph: { type: 'article', siteName: brand, title: copy.name, description },
   }
 }
 
@@ -49,15 +52,19 @@ export default async function ThemePage({ params }: PageProps<'/[locale]/themes/
     inLanguage: locale,
     dateCreated: style.added,
     keywords: copy.bestFor.join(', '),
+    author: publisher,
+    publisher,
     url: `${SITE_URL}/${locale}/themes/${slug}`,
   }
 
   return (
     <article className={`detail ${styleFontVars}`}>
       {locale === 'zh-CN' && <link rel="stylesheet" href={cjkFontsHref} precedence="default" />}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      <JsonLd
+        data={[
+          jsonLd,
+          breadcrumbs([[dict.brand, `/${locale}`], [t.meta.title, `/${locale}/themes`], [copy.name, `/${locale}/themes/${slug}`]]),
+        ]}
       />
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link className="link" href={`/${locale}/themes`}>
