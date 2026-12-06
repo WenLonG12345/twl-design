@@ -1,3 +1,4 @@
+import type { Category } from '@/icons'
 import type { Locale } from './i18n'
 import type { Component, Group, Trigger } from './motions'
 import type { PaletteRole } from './styles'
@@ -222,6 +223,16 @@ const en = {
       results: '{n} shown',
       empty: 'No icon matches that search.',
     },
+    all: 'All',
+    category: {
+      festive: 'Festive',
+      food: 'Food',
+      drinks: 'Drinks',
+      landmarks: 'Landmarks',
+      places: 'Places',
+      culture: 'Culture & daily life',
+      nature: 'Nature',
+    } satisfies Record<Category, string>,
     copy: { idle: 'Copy SVG', done: 'Copied', failed: 'Copy failed' },
     download: 'Download',
     detail: {
@@ -470,6 +481,16 @@ const zhCN: Dictionary = {
       placeholder: '中英文都能搜：榴莲、红包、raya…',
       results: '显示 {n} 个',
       empty: '没有找到符合的图标。',
+    },
+    all: '全部',
+    category: {
+      festive: '节庆',
+      food: '美食',
+      drinks: '饮料',
+      landmarks: '地标',
+      places: '场所',
+      culture: '文化与日常',
+      nature: '自然',
     },
     copy: { idle: '复制 SVG', done: '已复制', failed: '复制失败' },
     download: '下载',
