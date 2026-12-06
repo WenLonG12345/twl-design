@@ -1,0 +1,8 @@
+.hyperframes/
+renders/
+node_modules/
+# HeyGen media cache and the catalog-licensed music track (re-fetch: see the music comment in index.html)
+.media/
+assets/music/
+.thumbnails/
+.waveform-cache/
