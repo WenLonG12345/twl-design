@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/outfit-latin.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("assets/fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; color: oklch(21% 0.006 60); }
+    .claim { position: absolute; left: 0; width: 1920px; top: 482px; text-align: center; font: 600 104px/1 "Outfit", sans-serif; letter-spacing: -0.035em; }
+    .claim span { display: inline-block; }
+    .claim .hl { color: oklch(58% 0.13 55); }
+    .lockup { position: absolute; left: 0; width: 1920px; top: 465px; display: flex; justify-content: center; align-items: center; gap: 36px; }
+    #end-mark { width: 150px; height: 150px; flex: none; }
+    .lockup__text { display: grid; gap: 14px; }
+    #end-word { font: 600 92px/1 "Outfit", sans-serif; letter-spacing: -0.03em; white-space: nowrap; }
+    #end-url { font: 500 34px/1 "IBM Plex Mono", monospace; color: oklch(47% 0.012 62); white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <h2 id="end-claim" class="claim"><span>Every</span> <span>icon</span> <span>has</span> <span>its</span> <span>own</span> <span class="hl">move.</span></h2>
+    <div class="lockup">
+      <svg id="end-mark" viewBox="0 0 200 200"><rect x="8" y="8" width="184" height="184" rx="48" fill="oklch(21% 0.006 60)"/><path fill="oklch(94.5% 0.012 80)" d="M65.665 118.7Q62.795 118.7 60.275 117.615Q57.755 116.53 56.215 114.08Q54.675 111.63 54.675 107.43V90.98H48.655V83.49H54.675V75.86L64.405 70.68V83.49H71.755V90.98H64.405V104.7Q64.405 107.78 65.21 109.32Q66.015 110.86 68.325 110.86Q69.025 110.86 69.9 110.72Q70.775 110.58 71.755 110.3V117.65Q70.285 118.21 68.78 118.455Q67.275 118.7 65.665 118.7Z M93.875 118.7Q89.255 118.7 85.93 117.23Q82.605 115.76 80.54 113.24Q78.475 110.72 77.53 107.535Q76.585 104.35 76.585 100.92Q76.585 97.63 77.53 94.41Q78.475 91.19 80.435 88.565Q82.395 85.94 85.615 84.365Q88.835 82.79 93.315 82.79Q97.305 82.79 100.35 84.155Q103.395 85.52 105.425 87.935Q107.455 90.35 108.47 93.64Q109.485 96.93 109.485 100.71Q109.485 101.34 109.45 102.18Q109.415 103.02 109.275 104.07H86.175Q86.595 107.29 88.905 108.865Q91.215 110.44 94.435 110.44Q97.025 110.44 99.615 109.53Q102.205 108.62 104.165 106.94L108.575 113.66Q105.985 115.48 103.78 116.6Q101.575 117.72 99.23 118.21Q96.885 118.7 93.875 118.7ZM100.385 96.93Q100.385 95.6 99.895 94.48Q99.335 93.36 98.425 92.52Q97.515 91.68 96.255 91.225Q94.995 90.77 93.455 90.77Q91.005 90.77 89.43 91.715Q87.855 92.66 87.05 94.06Q86.245 95.46 86.035 96.93Z M132.095 118.7Q127.055 118.7 123.065 116.39Q119.075 114.08 116.8 109.985Q114.525 105.89 114.525 100.71Q114.525 95.46 116.8 91.4Q119.075 87.34 123.03 85.065Q126.985 82.79 132.095 82.79Q137.135 82.79 141.09 85.065Q145.045 87.34 147.32 91.4Q149.595 95.46 149.595 100.71Q149.595 105.89 147.32 109.985Q145.045 114.08 141.09 116.39Q137.135 118.7 132.095 118.7ZM132.095 110.3Q134.615 110.3 136.365 109.18Q138.115 108.06 139.025 105.89Q139.935 103.72 139.935 100.71Q139.935 97.63 139.025 95.53Q138.115 93.43 136.365 92.31Q134.615 91.19 132.095 91.19Q129.575 91.19 127.79 92.31Q126.005 93.43 125.06 95.53Q124.115 97.63 124.115 100.71Q124.115 103.72 125.06 105.89Q126.005 108.06 127.79 109.18Q129.575 110.3 132.095 110.3Z"/><rect id="end-bar" x="67.7" y="136" width="64.5" height="9" rx="4.5" fill="oklch(60% 0.13 55)"/></svg>
+      <div class="lockup__text">
+        <div id="end-word">Design Library</div>
+        <div id="end-url">design.twlworks.com/icons</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const words = document.querySelectorAll("#end-claim span");
+      // claim, per word
+      tl.fromTo(words, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.07, ease: "power2.out" }, 0.04);
+      tl.to(words, { opacity: 0, filter: "blur(8px)", duration: 0.15, stagger: 0.03, ease: "power2.in" }, 2.5);
+      // the mark springs in, its bar fills, the wordmark wipes in beside it
+      tl.fromTo("#end-mark", { scale: 0, rotation: -8, transformOrigin: "50% 50%" }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.4)" }, 2.675);
+      tl.fromTo("#end-bar", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 3.0);
+      tl.fromTo("#end-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 3.05);
+      tl.fromTo("#end-url", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 3.4);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>
