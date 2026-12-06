@@ -1,6 +1,6 @@
 // Scans motions/<slug>/ and generates:
 //   motions/registry.generated.ts     every meta.ts, so new motions need no manual registration
-//   motions/demos.generated.tsx       slug → Demo component map for the client
+//   motions/demos.generated.tsx       slug → lazily loaded Demo component, so a page ships only the demos it renders
 //   motions/sources.generated.json    each motion's source, shown on its detail page
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
@@ -25,10 +25,9 @@ await writeFile(
 await writeFile(
   'motions/demos.generated.tsx',
   header +
-    "'use client'\n\n" +
-    slugs.map((s) => `import ${ident(s)} from './${s}/Demo'`).join('\n') +
-    '\n\nexport const demos: Record<string, React.ComponentType<{ labels: Record<string, string> }>> = {\n' +
-    slugs.map((s) => `  '${s}': ${ident(s)},`).join('\n') +
+    "'use client'\n\nimport dynamic from 'next/dynamic'\n\n" +
+    'export const demos: Record<string, React.ComponentType<{ labels: Record<string, string> }>> = {\n' +
+    slugs.map((s) => `  '${s}': dynamic(() => import('./${s}/Demo')),`).join('\n') +
     '\n}\n',
 )
 
