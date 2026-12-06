@@ -29,6 +29,8 @@
   --color-error: oklch(50% 0.17 27);
   --color-shadow: oklch(21% 0.006 60 / 0.22);
   --color-scrim: oklch(21% 0.006 60 / 0.35);
+  /* form-field edges: 3:1 against the paper, so inputs and selects read as fields */
+  --color-field-edge: oklch(60% 0.014 70);
 
   /* the stage: every demo plays on charcoal, in both modes */
   --stage-bg: oklch(21% 0.006 60);
@@ -40,6 +42,15 @@
   --stage-accent-hover: oklch(60% 0.13 52);
   --stage-accent-ink: oklch(19% 0.006 60);
   --stage-sheen: oklch(100% 0 0 / 0.4);
+
+  /* syntax colours in the code panel (always charcoal, so one set serves both modes) */
+  --code-string: oklch(80% 0.09 140);
+  --code-number: oklch(78% 0.1 35);
+  --code-function: oklch(85% 0.09 85);
+  --code-tag: oklch(78% 0.08 230);
+  --code-attr: oklch(84% 0.05 70);
+  --code-type: oklch(80% 0.07 195);
+  --code-variable: oklch(80% 0.07 300);
 
   /* logo mark (light mode uses the dark square, like logo-light.svg) */
   --logo-bg: oklch(21% 0.006 60);
@@ -110,6 +121,7 @@
     --color-error: oklch(70% 0.15 27);
     --color-shadow: oklch(0% 0 0 / 0.5);
     --color-scrim: oklch(0% 0 0 / 0.55);
+    --color-field-edge: oklch(52% 0.01 65);
     --stage-bg: oklch(15.5% 0.006 60);
     --stage-surface: oklch(21% 0.007 60);
     --stage-rule: oklch(29% 0.008 60);
@@ -139,6 +151,7 @@
   --color-error: oklch(70% 0.15 27);
   --color-shadow: oklch(0% 0 0 / 0.5);
   --color-scrim: oklch(0% 0 0 / 0.55);
+  --color-field-edge: oklch(52% 0.01 65);
   --stage-bg: oklch(15.5% 0.006 60);
   --stage-surface: oklch(21% 0.007 60);
   --stage-rule: oklch(29% 0.008 60);

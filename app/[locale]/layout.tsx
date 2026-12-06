@@ -71,10 +71,21 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
               </li>
             </ul>
           </nav>
-          <p>
-            {dict.footer} · <a href="https://www.twlworks.com">twlworks.com</a> · <a href={REPO_URL}>GitHub</a> ·{' '}
-            <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a>
-          </p>
+          <p>{dict.footer}</p>
+          <ul className="foot__links">
+            <li>
+              <a href="https://www.twlworks.com">twlworks.com</a>
+            </li>
+            <li>
+              <a href={REPO_URL}>GitHub</a>
+            </li>
+            <li>
+              <a href="/llms.txt">llms.txt</a>
+            </li>
+            <li>
+              <a href="/sitemap.xml">sitemap</a>
+            </li>
+          </ul>
         </footer>
         <ContributeFab labels={dict.contribute} locale={locale} />
       </body>

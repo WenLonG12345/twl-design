@@ -76,7 +76,7 @@ export default function Nav({
       <div className="nav__inner">
         <Link className="nav__brand" href={`/${locale}`}>
           <Logo size={30} />
-          {dict.brand}
+          <span className="nav__brandText">{dict.brand}</span>
         </Link>
         <button type="button" className="searchpill" onClick={open} aria-label={`${dict.palette.label} (⌘K)`}>
           <svg className="searchpill__ico" viewBox="0 0 16 16" aria-hidden="true">
@@ -90,7 +90,7 @@ export default function Nav({
           </span>
         </button>
         <nav className="nav__right" aria-label="Primary">
-          <Link className="nav__link" href={`/${locale}`}>
+          <Link className="nav__link nav__link--home" href={`/${locale}`}>
             {dict.nav.library}
           </Link>
           <Link className="nav__link" href={`/${locale}/themes`}>

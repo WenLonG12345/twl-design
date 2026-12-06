@@ -251,7 +251,7 @@ const en = {
       ],
     },
   },
-  footer: '© 2026 Design Library by twlworks · Demos and prompts are original work.',
+  footer: '© 2026 Design Library by twlworks. Demos and prompts are original work.',
 }
 
 export type Dictionary = typeof en
@@ -498,7 +498,7 @@ const zhCN: Dictionary = {
       ],
     },
   },
-  footer: '© 2026 Design Library · twlworks 出品 · 演示与提示词均为原创内容。',
+  footer: '© 2026 Design Library，twlworks 出品。演示与提示词均为原创内容。',
 }
 
 const dictionaries: Record<Locale, Dictionary> = { en, 'zh-CN': zhCN }
