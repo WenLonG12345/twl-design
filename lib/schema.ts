@@ -1,6 +1,6 @@
 import { SITE_URL } from './i18n'
 
-export const REPO_URL = 'https://github.com/WenLonG12345/twl-motions'
+export const REPO_URL = 'https://github.com/WenLonG12345/twl-design'
 
 export const publisher = {
   '@type': 'Organization',
