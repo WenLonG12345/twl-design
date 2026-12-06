@@ -4,8 +4,9 @@ import { ArrowUpRight } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useId, useRef, useState } from 'react'
 import type { Dictionary } from '@/lib/dictionaries'
+import { REPO_URL } from '@/lib/schema'
 
-const NEW_ISSUE = 'https://github.com/WenLonG12345/twl-motions/issues/new'
+const NEW_ISSUE = `${REPO_URL}/issues/new`
 
 /** Floating "suggest an idea" button for motions or themes. Submissions open a prefilled GitHub issue, so no backend is needed. */
 export default function ContributeFab({ labels, locale }: { labels: Dictionary['contribute']; locale: string }) {
