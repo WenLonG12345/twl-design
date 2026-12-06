@@ -9,6 +9,8 @@ import { getMotion } from '@/motions'
 
 export const ogSize = { width: 1200, height: 630 }
 
+export type OgContent = { title: string; subtitle: string; footer: string }
+
 // The OG renderer can't read CSS variables, so the brand colours are repeated here from tokens.css.
 const C = {
   cream: '#F2EEE6',

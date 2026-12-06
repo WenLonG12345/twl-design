@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import IconGrid from '@/components/IconGrid'
+import JsonLd from '@/components/JsonLd'
 import { getDictionary } from '@/lib/dictionaries'
-import { fmt, hasLocale, languageAlternates, locales } from '@/lib/i18n'
+import { fmt, hasLocale, languageAlternates, locales, SITE_URL } from '@/lib/i18n'
+import { breadcrumbs, publisher } from '@/lib/schema'
 import { icons, iconSvg } from '@/icons'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/icons'>): Promise<Metadata> {
@@ -21,7 +23,8 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/icons'>)
 export default async function IconsPage({ params }: PageProps<'/[locale]/icons'>) {
   const { locale } = await params
   if (!hasLocale(locale)) notFound()
-  const t = getDictionary(locale).icons
+  const dict = getDictionary(locale)
+  const t = dict.icons
   const n = icons.length
   const items = icons.map((icon) => ({
     slug: icon.slug,
@@ -30,8 +33,23 @@ export default async function IconsPage({ params }: PageProps<'/[locale]/icons'>
     terms: [icon.slug, ...locales.flatMap((l) => [icon.i18n[l].name, ...icon.i18n[l].tags])].join(' ').toLowerCase(),
   }))
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: t.meta.title,
+    description: fmt(t.meta.description, n),
+    publisher,
+    inLanguage: locale,
+    url: `${SITE_URL}/${locale}/icons`,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: items.map((i, at) => ({ '@type': 'ListItem', position: at + 1, name: i.name, url: `${SITE_URL}/${locale}/icons/${i.slug}` })),
+    },
+  }
+
   return (
     <>
+      <JsonLd data={[jsonLd, breadcrumbs([[dict.brand, `/${locale}`], [t.meta.title, `/${locale}/icons`]])]} />
       <section className="hero">
         <h1 className="hero__title">
           {t.hero.title[0]}

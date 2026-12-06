@@ -3,11 +3,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CopyButton from '@/components/CopyButton'
+import JsonLd from '@/components/JsonLd'
 import ScaledPreview from '@/components/ScaledPreview'
 import StylePreview from '@/components/StylePreview'
 import StyleSwitcher from '@/components/StyleSwitcher'
 import { getDictionary } from '@/lib/dictionaries'
 import { fmt, hasLocale, languageAlternates, SITE_URL } from '@/lib/i18n'
+import { breadcrumbs, publisher } from '@/lib/schema'
 import { cjkFontsHref, styleFontVars } from '@/lib/styleFonts'
 import { designStyles } from '@/styles'
 
@@ -15,11 +17,13 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/themes'>
   const { locale } = await params
   if (!hasLocale(locale)) return {}
   const { brand, styles } = getDictionary(locale)
+  const n = designStyles.length
+  const description = fmt(styles.meta.description, n)
   return {
-    title: styles.meta.title,
-    description: styles.meta.description,
+    title: { absolute: fmt(styles.meta.fullTitle, n) },
+    description,
     alternates: { canonical: `/${locale}/themes`, languages: languageAlternates('/themes') },
-    openGraph: { siteName: brand, title: styles.meta.title, description: styles.meta.description },
+    openGraph: { siteName: brand, title: styles.meta.title, description },
   }
 }
 
@@ -35,8 +39,8 @@ export default async function ThemesPage({ params }: PageProps<'/[locale]/themes
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: t.meta.title,
-    description: t.meta.description,
-    publisher: { '@type': 'Organization', name: 'twlworks', url: 'https://www.twlworks.com' },
+    description: fmt(t.meta.description, n),
+    publisher,
     inLanguage: locale,
     url: `${SITE_URL}/${locale}/themes`,
     mainEntity: {
@@ -53,15 +57,12 @@ export default async function ThemesPage({ params }: PageProps<'/[locale]/themes
   return (
     <div className={styleFontVars}>
       {locale === 'zh-CN' && <link rel="stylesheet" href={cjkFontsHref} precedence="default" />}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd data={[jsonLd, breadcrumbs([[dict.brand, `/${locale}`], [t.meta.title, `/${locale}/themes`]])]} />
       <section className="hero">
         <h1 className="hero__title">
-          {t.hero.title[0]}
+          {fmt(t.hero.title[0], n)}
           <span className="hero__mark">{fmt(t.hero.title[1], n)}</span>
-          {t.hero.title[2]}
+          {fmt(t.hero.title[2], n)}
         </h1>
         <div className="hero__side">
           <p className="hero__lede">{fmt(t.hero.lede, n)}</p>

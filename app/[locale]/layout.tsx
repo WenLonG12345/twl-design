@@ -6,6 +6,8 @@ import Nav from '@/components/Nav'
 import { themeScript } from '@/components/ThemeToggle'
 import { getDictionary } from '@/lib/dictionaries'
 import { hasLocale, languageAlternates, locales, SITE_URL } from '@/lib/i18n'
+import { groups } from '@/lib/motions'
+import { REPO_URL } from '@/lib/schema'
 import { motionsFor } from '@/motions'
 import '@/tokens.css'
 import './globals.css'
@@ -57,9 +59,21 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
         <Nav locale={locale} items={items} dict={dict} />
         <main id="main">{children}</main>
         <footer className="foot">
+          <nav aria-label={dict.group.browse}>
+            <ul className="foot__groups">
+              {groups.map((g) => (
+                <li key={g}>
+                  <a href={`/${locale}/animations/${g}`}>{dict.groups[g].title}</a>
+                </li>
+              ))}
+              <li>
+                <a href={`/${locale}/themes`}>{dict.styles.meta.title}</a>
+              </li>
+            </ul>
+          </nav>
           <p>
-            {dict.footer} · <a href="https://www.twlworks.com">twlworks.com</a> · <a href="/llms.txt">llms.txt</a> ·{' '}
-            <a href="/sitemap.xml">sitemap</a>
+            {dict.footer} · <a href="https://www.twlworks.com">twlworks.com</a> · <a href={REPO_URL}>GitHub</a> ·{' '}
+            <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a>
           </p>
         </footer>
         <ContributeFab labels={dict.contribute} locale={locale} />

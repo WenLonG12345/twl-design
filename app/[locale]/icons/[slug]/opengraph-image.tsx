@@ -1,5 +1,5 @@
 import { getDictionary } from '@/lib/dictionaries'
-import { defaultLocale, hasLocale } from '@/lib/i18n'
+import { defaultLocale, fill, hasLocale } from '@/lib/i18n'
 import { IconVisual, ogSize, renderOg } from '@/lib/og'
 import { getIcon, iconSvg } from '@/icons'
 
@@ -16,7 +16,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const copy = icon.i18n[locale]
   return renderOg({
     locale,
-    title: dict.icons.detail.title.replace('{name}', copy.name),
+    title: fill(dict.icons.detail.title, { name: copy.name }),
     subtitle: copy.tags.slice(0, 4).join(' · '),
     footer: `SVG · React · MIT · twlworks.com`,
     visual: <IconVisual svg={iconSvg(icon)} />,

@@ -6,8 +6,7 @@ import type { Dictionary } from '@/lib/dictionaries'
 import { fmt, type Locale } from '@/lib/i18n'
 import { components, techLabel, techs, triggers, type Component, type Tech, type Trigger } from '@/lib/motions'
 import type { LocalizedMotion } from '@/motions'
-import CopyButton from './CopyButton'
-import MotionDemo from './MotionDemo'
+import MotionCard from './MotionCard'
 
 export default function Library({
   locale,
@@ -87,31 +86,11 @@ export default function Library({
       {groups.map(({ c, list }) => (
         <section key={c} className="band" aria-labelledby={`band-${c}`}>
           <h2 id={`band-${c}`} className="band__title">
-            {dict.component[c]} <span className="band__count">{list.length}</span>
+            <Link href={`/${locale}/animations/${c}`}>{dict.component[c]}</Link> <span className="band__count">{list.length}</span>
           </h2>
           <div className="grid">
             {list.map((m) => (
-              <article key={m.slug} className="card">
-                <div className="stage">
-                  <MotionDemo slug={m.slug} labels={m.labels} />
-                </div>
-                <div className="card__body">
-                  <h3 className="card__title">
-                    <Link href={`/${locale}/motion/${m.slug}`}>{m.title}</Link>
-                  </h3>
-                  <p className="card__summary">{m.summary}</p>
-                  <ul className="tags">
-                    <li>{techLabel[m.tech]}</li>
-                    <li>{dict.trigger[m.trigger]}</li>
-                  </ul>
-                </div>
-                <div className="card__actions">
-                  <CopyButton text={m.prompt} labels={dict.copy} variant="primary" />
-                  <Link className="link" href={`/${locale}/motion/${m.slug}`}>
-                    {dict.card.details}
-                  </Link>
-                </div>
-              </article>
+              <MotionCard key={m.slug} m={m} locale={locale} dict={dict} />
             ))}
           </div>
         </section>

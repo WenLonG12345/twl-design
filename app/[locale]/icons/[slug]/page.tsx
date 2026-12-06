@@ -3,9 +3,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CopyButton from '@/components/CopyButton'
+import JsonLd from '@/components/JsonLd'
 import { getDictionary } from '@/lib/dictionaries'
 import { highlightSource } from '@/lib/highlight'
-import { hasLocale, languageAlternates, locales, otherLocale, SITE_URL, type Locale } from '@/lib/i18n'
+import { fill, hasLocale, languageAlternates, locales, otherLocale, SITE_URL, type Locale } from '@/lib/i18n'
+import { breadcrumbs, publisher } from '@/lib/schema'
 import { getIcon, iconFile, iconJsx, icons, iconSvg, type RegionalIcon } from '@/icons'
 
 export const generateStaticParams = () => locales.flatMap((locale) => icons.map((i) => ({ locale, slug: i.slug })))
@@ -15,9 +17,8 @@ const sizes = [16, 20, 24, 32, 48]
 /** Page description, built from the icon's names and tags so every page reads differently. */
 const describe = (icon: RegionalIcon, locale: Locale) => {
   const copy = icon.i18n[locale]
-  return getDictionary(locale)
-    .icons.detail.summary.replace('{name}', copy.name)
-    .replace('{tags}', copy.tags.join(locale === 'zh-CN' ? '、' : ', '))
+  const dict = getDictionary(locale)
+  return fill(dict.icons.detail.summary, { name: copy.name, tags: copy.tags.join(dict.sep) })
 }
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/icons/[slug]'>): Promise<Metadata> {
@@ -27,11 +28,11 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/icons/[s
   const { brand, icons: t } = getDictionary(locale)
   const name = icon.i18n[locale].name
   return {
-    title: t.detail.metaTitle.replace('{name}', name),
+    title: { absolute: fill(t.detail.metaTitle, { name }) },
     description: describe(icon, locale),
     keywords: icon.i18n[locale].tags,
     alternates: { canonical: `/${locale}/icons/${slug}`, languages: languageAlternates(`/icons/${slug}`) },
-    openGraph: { type: 'article', siteName: brand, title: t.detail.title.replace('{name}', name), description: describe(icon, locale) },
+    openGraph: { type: 'article', siteName: brand, title: fill(t.detail.title, { name }), description: describe(icon, locale) },
   }
 }
 
@@ -55,13 +56,13 @@ export default async function IconPage({ params }: PageProps<'/[locale]/icons/[s
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ImageObject',
-    name: t.detail.title.replace('{name}', copy.name),
+    name: fill(t.detail.title, { name: copy.name }),
     description: describe(icon, locale),
     contentUrl: `${SITE_URL}${iconFile(icon)}`,
     encodingFormat: 'image/svg+xml',
     license: 'https://opensource.org/licenses/MIT',
     acquireLicensePage: url,
-    creator: { '@type': 'Organization', name: 'twlworks', url: 'https://www.twlworks.com' },
+    creator: publisher,
     copyrightNotice: 'twlworks',
     keywords: copy.tags.join(', '),
     inLanguage: locale,
@@ -71,9 +72,11 @@ export default async function IconPage({ params }: PageProps<'/[locale]/icons/[s
 
   return (
     <article className="detail">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      <JsonLd
+        data={[
+          jsonLd,
+          breadcrumbs([[dict.brand, `/${locale}`], [t.meta.title, `/${locale}/icons`], [copy.name, `/${locale}/icons/${slug}`]]),
+        ]}
       />
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link className="link" href={`/${locale}/icons`}>
@@ -88,7 +91,7 @@ export default async function IconPage({ params }: PageProps<'/[locale]/icons/[s
         <p className="hero__count">
           {String(at + 1).padStart(2, '0')} / {String(icons.length).padStart(2, '0')}
         </p>
-        <h1 className="detail__title">{t.detail.title.replace('{name}', copy.name)}</h1>
+        <h1 className="detail__title">{fill(t.detail.title, { name: copy.name })}</h1>
         <p className="detail__summary">{describe(icon, locale)}</p>
         <ul className="tags" aria-label={t.detail.aka}>
           {copy.tags.map((tag) => (

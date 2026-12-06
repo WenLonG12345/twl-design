@@ -18,11 +18,12 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/themes/[
   const style = getStyle(slug)
   if (!hasLocale(locale) || !style) return {}
   const { styles } = getDictionary(locale)
-  // The detail page is the canonical home of a theme; this is the same sample page, bigger.
+  // The detail page is the indexed home of a theme; this is the same sample page, bigger.
+  // Self-canonical: pointing it at the detail page would contradict noindex, and omitting it inherits the home page's.
   return {
     title: `${style.i18n[locale].name} · ${styles.preview.title}`,
     robots: { index: false },
-    alternates: { canonical: `/${locale}/themes/${slug}` },
+    alternates: { canonical: `/${locale}/themes/${slug}/preview` },
   }
 }
 

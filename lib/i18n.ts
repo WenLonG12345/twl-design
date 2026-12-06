@@ -13,7 +13,11 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000')
 ).replace(/\/$/, '')
 
-export const fmt = (template: string, n: number) => template.replace('{n}', String(n))
+/** Fills {key} placeholders, e.g. fill('{n} motions', { n: 3 }). */
+export const fill = (template: string, vars: Record<string, string | number>) =>
+  template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m))
+
+export const fmt = (template: string, n: number) => fill(template, { n })
 
 /** hreflang map for a path that exists in every locale, e.g. "" or "/motion/tilt-card". */
 export const languageAlternates = (path: string) => ({
