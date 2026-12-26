@@ -28,6 +28,7 @@ export default async function IconsPage({ params }: PageProps<'/[locale]/icons'>
   const n = icons.length
   const items = icons.map((icon) => ({
     slug: icon.slug,
+    category: icon.category,
     name: icon.i18n[locale].name,
     svg: iconSvg(icon),
     display: iconDisplay(icon),
