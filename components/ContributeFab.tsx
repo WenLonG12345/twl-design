@@ -78,8 +78,8 @@ export default function ContributeFab({ labels, locale }: { labels: Dictionary['
           </label>
           <label className="field">
             {t.details}
-            {/* The text travels in a link, and GitHub rejects long ones. Chinese takes 9 characters of link per character. */}
-            <textarea name="details" required maxLength={500} rows={4} placeholder={t.detailsPh} />
+            {/* The text travels in a link. Signed-out visitors lose it at GitHub's sign-in when the link is too long: 350 Chinese characters survive, 500 do not. */}
+            <textarea name="details" required maxLength={300} rows={4} placeholder={t.detailsPh} />
           </label>
           <label className="field">
             <span>
