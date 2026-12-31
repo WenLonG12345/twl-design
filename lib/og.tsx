@@ -3,7 +3,7 @@
  * pre-emit critique: P5 H4 E4 S5 R4 V5
  */
 import { ImageResponse } from 'next/og'
-import { LOGO_PATH } from '@/components/Logo'
+import Logo from '@/components/Logo'
 import type { Locale } from '@/lib/i18n'
 import { getMotion } from '@/motions'
 
@@ -201,11 +201,7 @@ export async function renderOg({
       <div style={{ display: 'flex', width: '100%', height: '100%', background: C.cream, fontFamily: 'Outfit, "Noto Sans SC"' }}>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, padding: '64px 56px 56px 72px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-            <svg width="64" height="64" viewBox="0 0 200 200">
-              <rect x="8" y="8" width="184" height="184" rx="48" fill={C.charcoal} />
-              <path d={LOGO_PATH} fill={C.cream} />
-              <rect x="67.7" y="136" width="64.5" height="9" rx="4.5" fill={C.terracotta} />
-            </svg>
+            <Logo size={64} bg={C.charcoal} fg={C.cream} bar={C.terracotta} />
             <span style={{ fontSize: 34, color: C.charcoal, letterSpacing: -0.5 }}>Design Library</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
