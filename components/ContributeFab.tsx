@@ -78,7 +78,8 @@ export default function ContributeFab({ labels, locale }: { labels: Dictionary['
           </label>
           <label className="field">
             {t.details}
-            <textarea name="details" required maxLength={1500} rows={4} placeholder={t.detailsPh} />
+            {/* The text travels in a link, and GitHub rejects long ones. Chinese takes 9 characters of link per character. */}
+            <textarea name="details" required maxLength={500} rows={4} placeholder={t.detailsPh} />
           </label>
           <label className="field">
             <span>
