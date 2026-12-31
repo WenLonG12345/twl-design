@@ -453,6 +453,7 @@ html:has(.drawer[open]) { overflow: hidden; }
 .contrib__kind .chip:has(:checked) { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
 .contrib__kind .chip:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .contrib__note { font-size: var(--text-xs); }
+.contrib__error { font-size: var(--text-sm); font-weight: 500; color: var(--color-error); }
 .field { display: grid; gap: 6px; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
 .field em { font-style: normal; font-weight: 400; color: var(--color-muted); }
 .field input, .field textarea {

@@ -12,7 +12,7 @@ bun dev            # http://localhost:3000 → redirects to /en or /zh-CN by Acc
 bun run build
 ```
 
-No environment variables are required on Vercel: canonical URLs, hreflang, the sitemap and llms.txt use the project's production domain automatically. Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://motion.example.com`) only to override it, such as for a custom domain.
+The "Suggest an idea" form needs `GITHUB_ISSUES_TOKEN`, a fine-grained GitHub token limited to this repo with Issues: read and write. Without it, the form says the suggestion was not sent. No other environment variables are required on Vercel: canonical URLs, hreflang, the sitemap and llms.txt use the project's production domain automatically. Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://motion.example.com`) only to override it, such as for a custom domain.
 
 ## Contributing
 
@@ -20,7 +20,7 @@ Ideas and new motions are both welcome.
 
 ### Suggest an idea
 
-- On the site, press **Suggest a motion** (the round button, bottom right). It opens a prefilled issue in this repo for you to post.
+- On the site, press **Suggest an idea** (the round button, bottom right). It posts an issue in this repo for you, no GitHub account needed.
 - Or [open an issue](https://github.com/WenLonG12345/twl-design/issues/new) yourself. Title it `Idea: <effect name>`, then describe what moves, when it plays (on hover, on scroll, in a loop…) and where you saw it. A link or a screen recording helps a lot.
 - Search the existing issues first, in case someone has already suggested it.
 

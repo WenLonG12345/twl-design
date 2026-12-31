@@ -117,7 +117,7 @@ const en = {
   contribute: {
     fab: 'Suggest an idea',
     title: 'Suggest an idea',
-    lede: 'Seen a motion or a theme you would like to find here? Describe it, and it opens as a prefilled GitHub issue for you to post.',
+    lede: 'Seen a motion or a theme you would like to find here? Describe it and it goes straight to the to-do list.',
     kind: 'What are you suggesting?',
     motion: {
       label: 'Motion',
@@ -135,9 +135,12 @@ const en = {
     },
     link: 'Reference link',
     optional: 'optional',
-    note: 'Needs a GitHub account. Suggestions are public.',
+    note: 'No account needed. Suggestions are posted publicly on GitHub, so leave out anything private.',
     cancel: 'Cancel',
-    submit: 'Continue on GitHub',
+    submit: 'Send suggestion',
+    sending: 'Sending…',
+    sent: 'Sent, thank you. Your idea is on the public to-do list on GitHub.',
+    failed: 'Not sent. Your text is still here, so please try again in a while.',
     close: 'Close',
   },
   styles: {
@@ -374,7 +377,7 @@ const zhCN: Dictionary = {
   contribute: {
     fab: '投稿创意',
     title: '投稿创意',
-    lede: '看到想收录的动效或主题？简单描述一下，会打开一个预先填好的 GitHub Issue，确认后即可提交。',
+    lede: '看到想收录的动效或主题？简单描述一下，会直接加入待办清单。',
     kind: '你想投稿的是？',
     motion: {
       label: '动效',
@@ -392,9 +395,12 @@ const zhCN: Dictionary = {
     },
     link: '参考链接',
     optional: '选填',
-    note: '需要 GitHub 账号，投稿内容会公开。',
+    note: '无需账号。投稿会公开显示在 GitHub 上，请勿填写私人信息。',
     cancel: '取消',
-    submit: '前往 GitHub 提交',
+    submit: '发送投稿',
+    sending: '发送中…',
+    sent: '已发送，谢谢！你的创意已加入 GitHub 上的公开待办清单。',
+    failed: '发送失败。你填写的内容还在，请稍后再试。',
     close: '关闭',
   },
   styles: {
